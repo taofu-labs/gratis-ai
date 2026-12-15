@@ -10,6 +10,7 @@ import {
     quality_score,
     runtime_memory,
     select_for_preferences,
+    select_mode_models,
     speed_band,
 } from '../../src/utils/model_catalog'
 import { record_bandwidth_sample } from '../../src/utils/speed_calibration'
@@ -203,8 +204,17 @@ describe( `picker personas`, () => {
             cheap_android: [ `lfm25-1.2b-tpn-q4km`, `lfm25-1.2b-tpn-q4km`, `lfm25-1.2b-tpn-q6k`, `qwen35-0.8b-tpn-q5km` ],
             iphone: [ `lfm25-1.2b-tpn-q4km`, `lfm25-1.2b-tpn-q4km`, `lfm25-1.2b-tpn-q6k`, `qwen35-0.8b-tpn-q5km` ],
             windows_laptop: [ `lfm25-1.2b-tpn-q4km`, `gemma4-e2b-tpn-q4km`, `gemma4-e2b-tpn-q4km`, `gemma4-e2b-tpn-q4km` ],
-            macbook_desktop: [ `gemma4-26b-a4b-tpn-iq4xs`, `gemma4-26b-a4b-tpn-iq4xs`, `gemma4-26b-a4b-tpn-iq4xs`, `gemma4-26b-a4b-tpn-iq4xs` ],
+            macbook_desktop: [ `lfm25-1.2b-tpn-q6k`, `gemma4-26b-a4b-tpn-iq4xs`, `gemma4-26b-a4b-tpn-iq4xs`, `gemma4-26b-a4b-tpn-iq4xs` ],
         } )
+    } )
+
+    test( `a roomy device still offers a small model as Faster`, () => {
+        const device = profile_for( `macbook_desktop` )
+        const modes = select_mode_models( MODEL_CATALOG, device, { vision: true } )
+
+        // Smarter and Faster are both real choices, and Faster is the ~1B photo model
+        expect( modes.map( ( { priority } ) => priority ) ).toContain( `faster` )
+        expect( modes.find( ( { priority } ) => priority === `faster` ).model.id ).toBe( `qwen35-0.8b-tpn-q5km` )
     } )
 
     test( `balanced takes a smarter model over a faster one while replies stay usable`, () => {

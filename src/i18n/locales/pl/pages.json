@@ -1,6 +1,6 @@
 {
     "tagline": "Twój własny asystent AI, który działa całkowicie na tym urządzeniu. Prywatny, szybki i działa offline.",
-    "value_prop_privacy": "Twoje rozmowy pozostają na Twoim urządzeniu — nic nie jest wysyłane do chmury",
+    "value_prop_privacy": "Twoje rozmowy pozostają na Twoim urządzeniu — nic nie jest wysyłane na serwer",
     "value_prop_offline": "Działa bez internetu po początkowej konfiguracji",
     "get_started": "Rozpocznij",
     "next_step_hint": "Następnie zaproponujemy model dopasowany do tego urządzenia. Możesz go zmienić w każdej chwili.",
@@ -80,7 +80,6 @@
     "voice_download_failed": "Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.",
     "voice_downloading": "Pobieranie…",
 
-    "cloud": "Chmura",
     "local": "Lokalne",
 
     "device_runtime": "Runtime",

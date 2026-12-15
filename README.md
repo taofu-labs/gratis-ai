@@ -38,7 +38,7 @@ It works in two ways:
 | Model size limit | ~15 GB (browser memory ceiling), less on low-RAM devices | Only limited by your RAM |
 | Works offline | After first model download | After first model download |
 
-**Optional Gratis Pro (web).** If your device can't run the model you want, sign in with Gratis to use bigger, faster cloud models. Pro messages go to Gratis's servers. It's an add-on: the on-device app stays free, with no account. Pro needs `VITE_GRATIS_CLIENT_ID` at build time and stays hidden without it: the dev client (localhost:5173/4173) is in `.env.development`, the production client (gratis-ai.com only) is set by `deploy-web.yml`.
+**Gratis Pro (switched off).** Code for optional cloud models remains but ships off everywhere: Pro shows only when `VITE_GRATIS_CLIENT_ID` is set at build time (dev client in `.env.development`; production deploys set none).
 
 ## How do I use it?
 

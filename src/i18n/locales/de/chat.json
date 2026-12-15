@@ -10,8 +10,6 @@
 
     "what_can_i_help_with": "Wie kann ich helfen?",
     "privacy_local": "Die KI läuft komplett auf diesem Gerät. Was du schreibst und anhängst, verlässt es nie. Wie schnell Antworten kommen, hängt von deinem Gerät und der Größe des Modells ab.",
-    "privacy_openrouter": "Du verwendest ein OpenRouter-Cloud-Modell. OpenRouter kann sehen, was du tust.",
-    "privacy_venice": "Du verwendest ein Venice-Cloud-Modell. Niemand kann sehen, was du tust.",
     "loading_your_model": "Dein Modell wird geladen…",
     "loading_your_model_hint": "Das Modell wird in den Speicher dieses Geräts geladen. Dabei wird nichts gesendet.",
 
@@ -28,7 +26,6 @@
     "transcribing": "Wird transkribiert",
     "loading_voice_model": "Sprachmodell wird geladen",
 
-    "offline_cloud_message": "Du bist offline — Cloud-Modelle benötigen eine Internetverbindung",
     "offline_switch_model": "Modell wechseln",
 
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt",

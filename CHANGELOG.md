@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased] - web only (gratis-ai.com), 2026-11-23
+## [0.56.0] - 2026-12-15
+
+### Changed
+- No cloud AI anywhere: privacy policy, support page and app copy cover on-device AI only
+- Gratis Pro switched off on the web too (code kept, needs `VITE_GRATIS_CLIENT_ID`)
+- "Faster" always offers a small model (~1B, e.g. Qwen 3.5 0.8B for photos), also on roomy devices where every mode used to land on one model
+
+### Removed
+- Leftover OpenRouter/Venice/cloud strings in all 11 languages; dead RunPod CORS hook in the desktop app
+
+## 2026-11-23 - web only (gratis-ai.com, not in the apps)
 
 ### Added
 - Optional Gratis Pro on the web: Sign in with Gratis (OAuth PKCE), cloud models Pro Fast / Pro Smart

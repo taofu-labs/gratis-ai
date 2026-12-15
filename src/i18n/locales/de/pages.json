@@ -1,6 +1,6 @@
 {
     "tagline": "Dein eigener KI-Assistent, der komplett auf diesem Gerät läuft. Privat, schnell und offline nutzbar.",
-    "value_prop_privacy": "Deine Unterhaltungen bleiben auf deinem Gerät — nichts wird in die Cloud gesendet",
+    "value_prop_privacy": "Deine Unterhaltungen bleiben auf deinem Gerät — nichts wird an einen Server gesendet",
     "value_prop_offline": "Funktioniert nach der Ersteinrichtung ohne Internet",
     "get_started": "Loslegen",
     "next_step_hint": "Als Nächstes schlagen wir ein Modell vor, das zu diesem Gerät passt. Du kannst es jederzeit ändern.",
@@ -80,7 +80,6 @@
     "voice_download_failed": "Download fehlgeschlagen. Bitte prüfe deine Verbindung und versuche es erneut.",
     "voice_downloading": "Wird heruntergeladen…",
 
-    "cloud": "Cloud",
     "local": "Lokal",
 
     "device_runtime": "Laufzeit",

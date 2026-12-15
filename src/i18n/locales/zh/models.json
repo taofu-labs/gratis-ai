@@ -5,7 +5,7 @@
     "add_model": "添加模型",
     "manage_models": "管理模型",
     "purge_models": "清除所有模型",
-    "purge_confirm": "删除所有本地模型和所有云模型配置？此操作无法撤销。",
+    "purge_confirm": "删除所有已下载的模型？此操作无法撤销。",
     "purge_success": "所有模型已清除",
     "purge_error": "清除失败: {{error}}",
 
@@ -23,18 +23,6 @@
     "low_memory_warning": "可用内存仅剩 {{free}} — 此模型大约需要 {{needed}}。试试关闭其他应用或选择较小的模型，以避免卡顿和可能的崩溃。",
 
     "local_models_subtitle": "在你的设备上运行",
-    "cloud_models_section": "云端模型",
-    "cloud_models_subtitle": "云端模型更强大，但不在你的设备上运行。它们需要云服务商的 API 密钥。",
-    "openrouter_setup_card": "OpenRouter",
-    "openrouter_setup_subtitle": "数百种免费和付费模型",
-    "venice_setup_card": "Venice",
-    "venice_setup_subtitle": "回答更自由的模型",
-    "add_openrouter_model": "添加 OpenRouter 模型",
-    "add_venice_model": "添加 Venice 模型",
-
-    "nerd_option": "云端 GPU",
-    "nerd_option_subtitle": "OpenRouter — 免费和付费模型",
-    "nerd_continue": "继续",
 
     "downloading_your_model": "正在下载模型",
     "one_time_download": "{{name}} — 仅需下载一次。之后所有功能都可离线使用。",
@@ -60,7 +48,7 @@
     "download_range_40_plus_minutes": "40 分钟以上",
     "does_not_fit": "内存不足",
     "model_does_not_fit": "此模型无法放入浏览器可用的内存中。",
-    "no_local_model_fits": "没有本地模型能安全放入可用内存。请关闭其他应用或使用云端模型。",
+    "no_local_model_fits": "没有模型能安全放入可用内存。请关闭其他应用后重试。",
 
     "tpn_winner_models_section": "TPN 获胜模型",
     "tpn_winner_label": "{{competition}} 获胜模型",
@@ -108,7 +96,7 @@
     "speed_slow": "回复较慢 — 请耐心等待",
     "fact_photos_yes": "能看懂照片和截图",
     "fact_photos_no": "只能读取文字",
-    "fact_private": "完全在本设备上运行，不使用云端 AI。你的聊天和照片都留在这里；只有模型从 Hugging Face 下载。",
+    "fact_private": "完全在本设备上运行。你的聊天和照片都留在这里；只有模型从 Hugging Face 下载。",
     "fact_speed": "回复速度取决于本设备的硬件和模型大小。",
     "download_cta": "下载 · {{size}}",
     "smarter_step_up": "想要更聪明的回答？{{name}}也能运行，但回复更慢（{{speed}}） · {{size}}",

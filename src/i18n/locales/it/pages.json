@@ -1,6 +1,6 @@
 {
     "tagline": "Il tuo assistente IA personale che funziona interamente su questo dispositivo. Privato, veloce e disponibile offline.",
-    "value_prop_privacy": "Le tue conversazioni restano sul tuo dispositivo — nulla viene inviato al cloud",
+    "value_prop_privacy": "Le tue conversazioni restano sul tuo dispositivo — nulla viene inviato a un server",
     "value_prop_offline": "Funziona senza internet dopo la configurazione iniziale",
     "get_started": "Inizia",
     "next_step_hint": "Poi ti suggeriamo un modello adatto a questo dispositivo. Puoi cambiarlo in qualsiasi momento.",
@@ -80,7 +80,6 @@
     "voice_download_failed": "Download non riuscito. Verifica la connessione e riprova.",
     "voice_downloading": "Download in corso…",
 
-    "cloud": "Cloud",
     "local": "Locale",
 
     "device_runtime": "Runtime",
