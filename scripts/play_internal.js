@@ -1,7 +1,7 @@
 // Sign an Android App Bundle with the Play upload key and release it to the
 // Play Console's internal testing track.
 //
-// Usage: node scripts/play_internal.js path/to/app-release.aab [--draft] [--no-review]
+// Usage: node scripts/play_internal.js path/to/app-release.aab [--draft] [--no-review] [--track=production]
 // Needs: .secrets/android/{upload.jks,keystore.properties}, .secrets/google/play-service-account.json, jarsigner
 //
 // Unsigned bundles (CI without the keystore secret) are signed here first; an
@@ -9,6 +9,7 @@
 // only accept draft releases: pass --draft, then roll out in the Play Console.
 // --no-review commits without sending the changes to Google's review (Play
 // demands it while other changes wait: send them from the Play Console later).
+// --track picks another track (default internal), e.g. production for a store release.
 
 import { execFileSync } from 'child_process'
 import { createSign } from 'crypto'
@@ -17,7 +18,8 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 
 const PACKAGE = `com.trueperformancenetwork.gratis`
-const TRACK = `internal`
+// Internal testing unless --track=<name> says otherwise
+const TRACK = process.argv.find( arg => arg.startsWith( `--track=` ) )?.split( `=` )[ 1 ] || `internal`
 const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${ PACKAGE }`
 const UPLOAD_API = `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${ PACKAGE }`
 
@@ -106,7 +108,7 @@ const call = async ( token, url, { method = `GET`, body, raw } = {} ) => {
 const aab = sign_bundle()
 const token = await access_token()
 
-// One edit: upload the bundle, point the internal track at it, commit
+// One edit: upload the bundle, point the track at it, commit
 const edit = await call( token, `${ API }/edits`, { method: `POST`, body: {} } )
 const bundle = await call( token, `${ UPLOAD_API }/edits/${ edit.id }/bundles?uploadType=media`, { method: `POST`, raw: readFileSync( aab ) } )
 console.log( `Uploaded bundle, versionCode ${ bundle.versionCode }` )
@@ -118,4 +120,4 @@ await call( token, `${ API }/edits/${ edit.id }/tracks/${ TRACK }`, { method: `P
 } } )
 await call( token, `${ API }/edits/${ edit.id }:commit${ no_review ? `?changesNotSentForReview=true` : `` }`, { method: `POST` } )
 
-console.log( `Play ${ TRACK } track: ${ version } (${ bundle.versionCode }) ${ draft ? `saved as a draft — roll it out in the Play Console` : `released to internal testers` }` )
+console.log( `Play ${ TRACK } track: ${ version } (${ bundle.versionCode }) ${ draft ? `saved as a draft — roll it out in the Play Console` : `released on ${ TRACK }` }` )

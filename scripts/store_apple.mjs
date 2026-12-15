@@ -2,7 +2,8 @@
 // categories, age rating, review contact, price, availability, build and screenshots.
 // Idempotent: re-running updates in place and replaces screenshots.
 //
-// Usage: node scripts/store_apple.mjs <screenshots-dir> [--no-screenshots] [--platform=IOS|MAC_OS]
+// Usage: node scripts/store_apple.mjs <screenshots-dir> [--no-screenshots] [--platform=IOS|MAC_OS] [--submit]
+// --submit sends the version to App Review afterwards (resolving a previous rejection first).
 // App-level settings (categories, name, age rating, price, availability) are shared and
 // written by the IOS run; MAC_OS only fills its own version (text, build, screenshots).
 // Reads: store/copy.json, store/apple.json; screenshots from scripts/store_compose.mjs
@@ -13,6 +14,7 @@ import { api, env, token } from './app_store_connect.js'
 
 const [ SHOTS ] = process.argv.slice( 2 ).filter( arg => !arg.startsWith( `--` ) )
 const SKIP_SHOTS = process.argv.includes( `--no-screenshots` )
+const SUBMIT = process.argv.includes( `--submit` )
 const COPY = JSON.parse( readFileSync( `store/copy.json`, `utf8` ) )
 const SETTINGS = JSON.parse( readFileSync( `store/apple.json`, `utf8` ) )
 const APP = env.ASC_APP_ID
@@ -20,13 +22,17 @@ const PLATFORM = process.argv.find( arg => arg.startsWith( `--platform=` ) )?.sp
 const TARGET = SETTINGS.platforms[ PLATFORM ]
 const log = ( ...parts ) => console.log( `•`, ...parts )
 
-if( PLATFORM === `IOS` ) {
+// App-level info locks while a version waits for release or review; only an editable one takes changes
+const LOCKED_INFO = [ `PENDING_RELEASE`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `READY_FOR_DISTRIBUTION` ]
+const info = ( await api( `/apps/${ APP }/appInfos` ) ).find( item => !LOCKED_INFO.includes( item.attributes.state ) )
+if( PLATFORM === `IOS` && !info ) console.warn( `⚠ App info is locked (a version awaits release): categories, name, privacy URL and age rating left as they are` )
+
+if( PLATFORM === `IOS` && info ) {
 
     // ─── App-level: content rights, categories, name / subtitle / privacy URL ──────
 
     await api( `/apps/${ APP }`, { method: `PATCH`, body: { type: `apps`, id: APP, attributes: { contentRightsDeclaration: SETTINGS.content_rights } } } )
 
-    const [ info ] = await api( `/apps/${ APP }/appInfos` )
     await api( `/appInfos/${ info.id }`, { method: `PATCH`, body: { type: `appInfos`, id: info.id, relationships: {
         primaryCategory: { data: { type: `appCategories`, id: SETTINGS.primary_category } },
         secondaryCategory: { data: { type: `appCategories`, id: SETTINGS.secondary_category } },
@@ -54,8 +60,12 @@ if( PLATFORM === `IOS` ) {
 
 // ─── Version: number, copyright, build, review contact ────────────────────────
 
-const [ version ] = ( await api( `/apps/${ APP }/appStoreVersions?filter[platform]=${ PLATFORM }` ) )
+// Reuse the editable version; when the last one is approved or live, open the next
+const [ editable ] = ( await api( `/apps/${ APP }/appStoreVersions?filter[platform]=${ PLATFORM }` ) )
     .filter( item => [ `PREPARE_FOR_SUBMISSION`, `DEVELOPER_REJECTED`, `REJECTED`, `METADATA_REJECTED` ].includes( item.attributes.appStoreState ) )
+const version = editable || await api( `/appStoreVersions`, { method: `POST`, body: { type: `appStoreVersions`,
+    attributes: { platform: PLATFORM, versionString: TARGET.version },
+    relationships: { app: { data: { type: `apps`, id: APP } } } } } )
 // Mac builds come from the Release Mac App Store workflow; until one is VALID the version just waits
 const [ build ] = TARGET.build ? await api( `/builds?filter[app]=${ APP }&filter[version]=${ TARGET.build }&filter[processingState]=VALID&filter[preReleaseVersion.platform]=${ PLATFORM }` ) : []
 if( TARGET.build && !build ) throw new Error( `Build ${ TARGET.build } is not VALID yet` )
@@ -174,6 +184,36 @@ if( !SKIP_SHOTS ) for( const [ lang, { apple_locale: locale } ] of Object.entrie
         for( const file of files ) await upload_screenshot( set.id, `${ dir }/${ file }` )
         log( `screenshots`, locale, display_type, files.length )
     }
+}
+
+
+
+// ─── Submit for review ────────────────────────────────────────────────────────
+
+if( SUBMIT ) {
+
+    // A rejected submission blocks a new one until its items are resolved; it is then reused
+    const open = ( await api( `/apps/${ APP }/reviewSubmissions?filter[platform]=${ PLATFORM }&limit=20` ) )
+        .find( item => [ `READY_FOR_REVIEW`, `UNRESOLVED_ISSUES` ].includes( item.attributes.state ) )
+
+    const submission = open || await api( `/reviewSubmissions`, { method: `POST`, body: { type: `reviewSubmissions`,
+        attributes: { platform: PLATFORM }, relationships: { app: { data: { type: `apps`, id: APP } } } } } )
+
+    const items = await api( `/reviewSubmissions/${ submission.id }/items?include=appStoreVersion` )
+    for( const item of items.filter( item => item.attributes.state === `REJECTED` ) ) {
+        await api( `/reviewSubmissionItems/${ item.id }`, { method: `PATCH`, body: { type: `reviewSubmissionItems`, id: item.id, attributes: { resolved: true } } } )
+        log( `resolved rejected item`, item.id )
+    }
+
+    const has_version = items.some( item => item.relationships?.appStoreVersion?.data?.id === version.id )
+    if( !has_version ) await api( `/reviewSubmissionItems`, { method: `POST`, body: { type: `reviewSubmissionItems`, relationships: {
+        reviewSubmission: { data: { type: `reviewSubmissions`, id: submission.id } },
+        appStoreVersion: { data: { type: `appStoreVersions`, id: version.id } },
+    } } } )
+
+    await api( `/reviewSubmissions/${ submission.id }`, { method: `PATCH`, body: { type: `reviewSubmissions`, id: submission.id, attributes: { submitted: true } } } )
+    log( PLATFORM, TARGET.version, `submitted for review` )
+
 }
 
 log( `done` )
