@@ -141,6 +141,7 @@ Terse footguns. Code comments hold the "how"; this holds the "don't".
 ## Stores (API)
 
 - Play draft app: listing commits 403 despite permissions (13 h retries); entered by hand from `/review/play-*`. Tracks commits OK but only `status: draft` releases. Retry `scripts/store_play.mjs` after first production publish.
+- ASC has ONE appInfo; it locks (state PENDING_RELEASE) while any version awaits developer release ⇒ categories/name/privacy URL/age rating can't change; `store_apple.mjs` skips them then. `--submit` resolves rejected items and reuses the UNRESOLVED_ISSUES submission.
 - ASC submit: POST `/reviewSubmissions` → `/reviewSubmissionItems` → PATCH `submitted: true`. Resubmit after rejection: PATCH each REJECTED item `resolved: true` first (else 409). Review notes editable while WAITING_FOR_REVIEW.
 - App Review media on GitHub pre-release `app-review-media` (not latest → updater ignores); link in `store/apple.json` `review_video`.
 - `scripts/play_internal.js` needs `jarsigner`: `PATH=$PWD/vendor/android/jdk/bin:$PATH`. Commit 400 "Changes cannot be sent for review automatically" ⇒ `--no-review` (then Send for review in Play Console).
