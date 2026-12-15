@@ -2946,9 +2946,10 @@ export const select_for_preferences = ( models, device, preferences = {} ) => {
     // replies at least as fast, so small models stay a choice everywhere
     const small_for = pick => {
         if( !pick || runtime_memory( pick ) <= SMALL_MODEL_BYTES ) return pick
-        const small = best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.automatic_bytes ) )
-            || best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.budget_bytes ) )
-        return small && estimate_reply_speed( small, device ) >= estimate_reply_speed( pick, device ) ? small : pick
+        const quicker = candidates.filter( m => estimate_reply_speed( m, device ) >= estimate_reply_speed( pick, device ) )
+        return best_within( quicker, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.automatic_bytes ) )
+            || best_within( quicker, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.budget_bytes ) )
+            || pick
     }
 
     const pick = prefs.priority === `faster` ? small_for( best_for( `faster` ) ) : best_for( prefs.priority )

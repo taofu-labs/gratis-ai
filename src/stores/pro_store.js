@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { log } from 'mentie'
 import { storage_key } from '../utils/branding'
-import { gratis_fetch, is_signed_in, pro_available, sign_out, start_sign_in } from '../utils/gratis_auth'
+import { clear_session, gratis_fetch, is_signed_in, pro_available, sign_out, start_sign_in } from '../utils/gratis_auth'
 import { is_cloud_model } from '../providers/gratis_provider'
 import use_llm_store from './llm_store'
 
@@ -13,6 +13,15 @@ const read_show = () => {
     } catch {
         return true
     }
+}
+
+// Pro switched off: forget what a sign-in left behind (session, a saved Pro model)
+// at boot, so nothing tries to load it or reach the Pro service later
+if( !pro_available() ) try {
+    clear_session()
+    if( is_cloud_model( localStorage.getItem( storage_key( `active_model_id` ) ) ) ) localStorage.removeItem( storage_key( `active_model_id` ) )
+} catch ( err ) {
+    log.warn( `[pro] Could not clear leftover Pro state:`, err.message )
 }
 
 /**

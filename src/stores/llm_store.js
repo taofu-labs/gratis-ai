@@ -162,7 +162,7 @@ const use_llm_store = create( ( set, get ) => ( {
             || is_cloud_model( target_id ) && !pro_available() ) {
             log.warn( `[use_llm] Stale unsupported model prefix — clearing active model` )
             localStorage.removeItem( storage_key( `active_model_id` ) )
-            clear_session()
+            if( is_cloud_model( target_id ) ) clear_session()
             throw new Error( `This model connection is no longer supported. Choose a local model to continue.` )
         }
 
