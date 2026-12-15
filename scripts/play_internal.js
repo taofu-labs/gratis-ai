@@ -25,7 +25,7 @@ const TRACKS = [ `internal`, `alpha`, `beta`, `production` ]
 // Strict flags: a misspelt one (`--track production`) must not silently ship to another track
 const flags = process.argv.slice( 2 ).filter( arg => arg.startsWith( `--` ) )
 const unknown = flags.filter( flag => ![ `--draft`, `--no-review` ].includes( flag ) && !/^--track=[a-z]+$/.test( flag ) )
-if( unknown.length ) throw new Error( `Unknown flag ${ unknown.join( ` ` ) }\n${ USAGE }` )
+if( unknown.length || flags.filter( flag => flag.startsWith( `--track=` ) ).length > 1 ) throw new Error( `Unexpected flag ${ unknown.join( ` ` ) }\n${ USAGE }` )
 
 // Internal testing unless --track=<name> says otherwise
 const TRACK = flags.find( flag => flag.startsWith( `--track=` ) )?.split( `=` )[ 1 ] || `internal`

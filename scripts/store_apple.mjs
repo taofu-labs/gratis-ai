@@ -12,7 +12,16 @@ import { createHash } from 'crypto'
 import { readFileSync, readdirSync, statSync } from 'fs'
 import { api, env, token } from './app_store_connect.js'
 
-const [ SHOTS ] = process.argv.slice( 2 ).filter( arg => !arg.startsWith( `--` ) )
+const USAGE = `Usage: node scripts/store_apple.mjs <screenshots-dir> [--no-screenshots] [--platform=IOS|MAC_OS] [--submit]`
+
+// Strict flags: `--platform MAC_OS` (a space) must not quietly edit and submit iOS
+const flags = process.argv.slice( 2 ).filter( arg => arg.startsWith( `--` ) )
+const unknown = flags.filter( flag => ![ `--no-screenshots`, `--submit` ].includes( flag ) && !/^--platform=[A-Z_]+$/.test( flag ) )
+if( unknown.length || flags.filter( flag => flag.startsWith( `--platform=` ) ).length > 1 ) throw new Error( `Unexpected flag ${ unknown.join( ` ` ) }\n${ USAGE }` )
+const positional = process.argv.slice( 2 ).filter( arg => !arg.startsWith( `--` ) )
+if( positional.length > 1 ) throw new Error( `Unexpected argument ${ positional.slice( 1 ).join( ` ` ) }\n${ USAGE }` )
+
+const [ SHOTS ] = positional
 const SKIP_SHOTS = process.argv.includes( `--no-screenshots` )
 const SUBMIT = process.argv.includes( `--submit` )
 const COPY = JSON.parse( readFileSync( `store/copy.json`, `utf8` ) )
@@ -24,7 +33,7 @@ const log = ( ...parts ) => console.log( `•`, ...parts )
 
 // Fail before any write: a typo here would otherwise edit the wrong platform
 if( !TARGET ) throw new Error( `Unknown --platform=${ PLATFORM } (store/apple.json has ${ Object.keys( SETTINGS.platforms ).join( `, ` ) })` )
-if( !SKIP_SHOTS && !SHOTS ) throw new Error( `Usage: node scripts/store_apple.mjs <screenshots-dir> [--no-screenshots] [--platform=IOS|MAC_OS] [--submit]` )
+if( !SKIP_SHOTS && !SHOTS ) throw new Error( USAGE )
 if( SUBMIT && !TARGET.build ) throw new Error( `--submit needs a build number in store/apple.json` )
 
 // ─── Version: number, copyright, build, review contact ────────────────────────
@@ -32,18 +41,21 @@ if( SUBMIT && !TARGET.build ) throw new Error( `--submit needs a build number in
 const versions = await api( `/apps/${ APP }/appStoreVersions?filter[platform]=${ PLATFORM }&limit=50` )
 const state_of = item => item.attributes.appStoreState
 const EDITABLE = [ `PREPARE_FOR_SUBMISSION`, `DEVELOPER_REJECTED`, `REJECTED`, `METADATA_REJECTED`, `INVALID_BINARY` ]
-const IN_FLIGHT = [ `WAITING_FOR_REVIEW`, `IN_REVIEW`, `PENDING_DEVELOPER_RELEASE`, `PENDING_APPLE_RELEASE`, `PROCESSING_FOR_DISTRIBUTION` ]
+const IN_FLIGHT = [ `WAITING_FOR_REVIEW`, `IN_REVIEW`, `PENDING_DEVELOPER_RELEASE`, `PENDING_APPLE_RELEASE`,
+    `PROCESSING_FOR_APP_STORE`, `WAITING_FOR_EXPORT_COMPLIANCE`, `ACCEPTED` ]
 
-// Already submitted (a re-run): nothing to change
-const submitted = versions.find( item => item.attributes.versionString === TARGET.version && IN_FLIGHT.includes( state_of( item ) ) )
-if( submitted ) {
-    log( PLATFORM, TARGET.version, `is already ${ state_of( submitted ) }, nothing to do` )
+// This version number already past editing (a re-run, or already released): nothing to change
+const done = versions.find( item => item.attributes.versionString === TARGET.version && !EDITABLE.includes( state_of( item ) ) )
+if( done ) {
+    log( PLATFORM, TARGET.version, `is already ${ state_of( done ) }, nothing to do` )
     process.exit( 0 )
 }
 
-// Reuse the editable version; when none is open, start the next one, unless another
-// version still waits for review or release (Apple refuses a new version then)
-const editable = versions.find( item => EDITABLE.includes( state_of( item ) ) )
+// Reuse the editable version (this number first); when none is open, start the next one,
+// unless another version still waits for review or release (Apple refuses a new version then)
+const editable = versions.find( item => item.attributes.versionString === TARGET.version && EDITABLE.includes( state_of( item ) ) )
+    || versions.find( item => EDITABLE.includes( state_of( item ) ) )
+if( editable && editable.attributes.versionString !== TARGET.version ) log( `renaming editable version`, editable.attributes.versionString, `→`, TARGET.version )
 const blocker = versions.find( item => IN_FLIGHT.includes( state_of( item ) ) )
 if( !editable && blocker ) throw new Error( `${ PLATFORM } ${ blocker.attributes.versionString } is ${ state_of( blocker ) }: release or developer-reject it before ${ TARGET.version } can be created` )
 
@@ -216,8 +228,12 @@ if( !SKIP_SHOTS ) for( const [ lang, { apple_locale: locale } ] of Object.entrie
 if( SUBMIT ) {
 
     // A rejected submission blocks a new one until its items are resolved; it is then reused
-    const open = ( await api( `/apps/${ APP }/reviewSubmissions?filter[platform]=${ PLATFORM }&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES&limit=50` ) )
-        .find( item => item.attributes.platform === PLATFORM )
+    const active = ( await api( `/apps/${ APP }/reviewSubmissions?filter[platform]=${ PLATFORM }&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES,WAITING_FOR_REVIEW,IN_REVIEW&limit=50` ) )
+        .filter( item => item.attributes.platform === PLATFORM )
+    const busy = active.find( item => [ `WAITING_FOR_REVIEW`, `IN_REVIEW` ].includes( item.attributes.state ) )
+    if( busy ) throw new Error( `Review submission ${ busy.id } is already ${ busy.attributes.state }: wait for it or cancel it in App Store Connect` )
+    if( active.length > 1 ) throw new Error( `${ active.length } open review submissions for ${ PLATFORM }: leave one in App Store Connect` )
+    const [ open ] = active
 
     const submission = open || await api( `/reviewSubmissions`, { method: `POST`, body: { type: `reviewSubmissions`,
         attributes: { platform: PLATFORM }, relationships: { app: { data: { type: `apps`, id: APP } } } } } )

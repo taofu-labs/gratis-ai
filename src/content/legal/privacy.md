@@ -16,6 +16,7 @@ Gratis is made by **Taofu B.V.**, Pedro de Medinalaan 83, 1086 XP Amsterdam, the
 
 - Your conversations, attachments and custom instructions are stored in the app's local storage on your device.
 - AI models, once downloaded, are stored on your device and run there.
+- A Hugging Face token, if you add one in Settings, is stored on your device and only sent to Hugging Face.
 - Voice input is transcribed on your device by a local speech model.
 
 You can delete everything at any time in Settings, or by uninstalling the app (or clearing the site's data in your browser).
@@ -38,7 +39,7 @@ Gratis is not directed at children under 13 and collects no personal data from a
 
 ## Your rights
 
-Gratis holds no personal data about you, so there is nothing for us to access, correct or delete. If you created a Gratis account on gratis-ai.com before December 2026, email us to access or delete it. If you have a question or complaint, email [support@taofu.xyz](mailto:support@taofu.xyz). You may also contact the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
+The Gratis app holds no personal data about you, so there is nothing in it for us to access, correct or delete. If you created a Gratis account at account.gratis-ai.com before December 2026, its data (including any messages you chose to store there) stays with that account until you ask us to delete it: email us to access or delete it. If you have a question or complaint, email [support@taofu.xyz](mailto:support@taofu.xyz). You may also contact the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
 
 ## Changes
 
