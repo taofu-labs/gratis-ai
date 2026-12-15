@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes as RouterRoutes, Route } from 'react-router-dom'
 import { storage_key } from '../utils/branding'
+import { pro_available } from '../utils/gratis_auth'
 
 // Warm page chunks once the browser is idle. Calling the import itself reuses
 // the bundler's own chunk resolution, so it works for every build format and
@@ -44,7 +45,7 @@ export default function Routes() {
             <Route path="/download" element={ <DownloadPage /> } />
             <Route path="/chat/:id?" element={ <ChatPage /> } />
             <Route path="/get-app" element={ <GetAppPage /> } />
-            <Route path="/pro/callback" element={ <ProCallbackPage /> } />
+            { pro_available() && <Route path="/pro/callback" element={ <ProCallbackPage /> } /> }
             { [ `privacy`, `terms`, `support` ].map( page => <Route key={ page } path={ `/${ page }` } element={ <LegalPage /> } /> ) }
             <Route path="*" element={ <NotFoundPage /> } />
         </RouterRoutes>

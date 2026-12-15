@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] - web now, apps with the next release
+
+### Fixed
+- A Pro model saved before Pro was switched off is cleared on load, with its session; nothing is sent
+- A model that can no longer load (retired cloud ids) no longer leaves "Loading your model…" spinning
+- "Faster" steps down to a small model whenever it would land above ~2 GB and the small one is no slower
+- `/pro/callback` only exists while Pro is on; "no model fits" copy no longer mentions the browser (en, de)
+- Privacy policy: Hugging Face token disclosure; how to delete a Gratis account made before Dec 2026
+
 ## [0.56.0] - 2026-12-15
 
 ### Changed

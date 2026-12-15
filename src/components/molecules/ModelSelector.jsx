@@ -229,7 +229,7 @@ export default function ModelSelector( { cached_models = [], active_model_id, is
 
     // Find the active model's display name
     const active_model = cached_models.find( ( m ) => m.id === active_model_id )
-    const active_cloud = get_cloud_model( active_model_id )
+    const active_cloud = pro_available && get_cloud_model( active_model_id )
     const display_name = is_switching ? t( `common:loading` ) : active_model?.name || active_cloud && t( active_cloud.name_key ) || t( `no_model` )
 
     const handle_select = ( model_id ) => {

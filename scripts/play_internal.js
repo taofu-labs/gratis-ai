@@ -9,7 +9,8 @@
 // only accept draft releases: pass --draft, then roll out in the Play Console.
 // --no-review commits without sending the changes to Google's review (Play
 // demands it while other changes wait: send them from the Play Console later).
-// --track picks another track (default internal), e.g. production for a store release.
+// --track=<name> picks another track (default internal), e.g. production for a store release.
+// It replaces the track's releases with this one at 100% (no staged rollout).
 
 import { execFileSync } from 'child_process'
 import { createSign } from 'crypto'
@@ -18,15 +19,25 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 
 const PACKAGE = `com.trueperformancenetwork.gratis`
+const USAGE = `Usage: node scripts/play_internal.js <app-release.aab> [--draft] [--no-review] [--track=internal|alpha|beta|production]`
+const TRACKS = [ `internal`, `alpha`, `beta`, `production` ]
+
+// Strict flags: a misspelt one (`--track production`) must not silently ship to another track
+const flags = process.argv.slice( 2 ).filter( arg => arg.startsWith( `--` ) )
+const unknown = flags.filter( flag => ![ `--draft`, `--no-review` ].includes( flag ) && !/^--track=[a-z]+$/.test( flag ) )
+if( unknown.length ) throw new Error( `Unknown flag ${ unknown.join( ` ` ) }\n${ USAGE }` )
+
 // Internal testing unless --track=<name> says otherwise
-const TRACK = process.argv.find( arg => arg.startsWith( `--track=` ) )?.split( `=` )[ 1 ] || `internal`
+const TRACK = flags.find( flag => flag.startsWith( `--track=` ) )?.split( `=` )[ 1 ] || `internal`
+if( !TRACKS.includes( TRACK ) ) throw new Error( `Unknown track ${ TRACK }\n${ USAGE }` )
 const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${ PACKAGE }`
 const UPLOAD_API = `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${ PACKAGE }`
 
-const [ aab_input ] = process.argv.slice( 2 ).filter( arg => !arg.startsWith( `--` ) )
+const positional = process.argv.slice( 2 ).filter( arg => !arg.startsWith( `--` ) )
+const [ aab_input ] = positional
 const draft = process.argv.includes( `--draft` )
 const no_review = process.argv.includes( `--no-review` )
-if( !aab_input ) throw new Error( `Usage: node scripts/play_internal.js <app-release.aab> [--draft]` )
+if( positional.length !== 1 || !aab_input.endsWith( `.aab` ) ) throw new Error( USAGE )
 
 const properties = Object.fromEntries( readFileSync( `.secrets/android/keystore.properties`, `utf8` )
     .split( `\n` ).filter( line => line.includes( `=` ) )
@@ -108,16 +119,27 @@ const call = async ( token, url, { method = `GET`, body, raw } = {} ) => {
 const aab = sign_bundle()
 const token = await access_token()
 
-// One edit: upload the bundle, point the track at it, commit
+// One edit: upload the bundle, point the track at it, commit. A failure discards the edit
 const edit = await call( token, `${ API }/edits`, { method: `POST`, body: {} } )
-const bundle = await call( token, `${ UPLOAD_API }/edits/${ edit.id }/bundles?uploadType=media`, { method: `POST`, raw: readFileSync( aab ) } )
-console.log( `Uploaded bundle, versionCode ${ bundle.versionCode }` )
-
 const version = JSON.parse( readFileSync( `package.json`, `utf8` ) ).version
-await call( token, `${ API }/edits/${ edit.id }/tracks/${ TRACK }`, { method: `PUT`, body: {
-    track: TRACK,
-    releases: [ { name: `${ version } (${ bundle.versionCode })`, versionCodes: [ String( bundle.versionCode ) ], status: draft ? `draft` : `completed` } ],
-} } )
-await call( token, `${ API }/edits/${ edit.id }:commit${ no_review ? `?changesNotSentForReview=true` : `` }`, { method: `POST` } )
 
-console.log( `Play ${ TRACK } track: ${ version } (${ bundle.versionCode }) ${ draft ? `saved as a draft — roll it out in the Play Console` : `released on ${ TRACK }` }` )
+try {
+
+    const bundle = await call( token, `${ UPLOAD_API }/edits/${ edit.id }/bundles?uploadType=media`, { method: `POST`, raw: readFileSync( aab ) } )
+    console.log( `Uploaded bundle, versionCode ${ bundle.versionCode }` )
+
+    await call( token, `${ API }/edits/${ edit.id }/tracks/${ TRACK }`, { method: `PUT`, body: {
+        track: TRACK,
+        releases: [ { name: `${ version } (${ bundle.versionCode })`, versionCodes: [ String( bundle.versionCode ) ], status: draft ? `draft` : `completed` } ],
+    } } )
+    await call( token, `${ API }/edits/${ edit.id }:commit${ no_review ? `?changesNotSentForReview=true` : `` }`, { method: `POST` } )
+
+    const outcome = draft ? `saved as a draft — roll it out in the Play Console`
+        : no_review ? `committed, NOT sent for review — press "Send for review" in the Play Console`
+            : `sent to Google's review; live on ${ TRACK } once approved`
+    console.log( `Play ${ TRACK } track: ${ version } (${ bundle.versionCode }) ${ outcome }` )
+
+} catch ( error ) {
+    await fetch( `${ API }/edits/${ edit.id }`, { method: `DELETE`, headers: { authorization: `Bearer ${ token }` } } ).catch( () => {} )
+    throw error
+}

@@ -52,7 +52,7 @@
     "download_range_40_plus_minutes": "40+ minutes",
     "does_not_fit": "does not fit",
     "model_does_not_fit": "This model does not fit in the memory available to this browser.",
-    "no_local_model_fits": "No model can safely fit in the memory available to this browser. Close other apps and try again.",
+    "no_local_model_fits": "No model can safely fit in the memory available. Close other apps and try again.",
     "ram_override_budget_active": "Browser model budget: {{budget}}.",
     "ram_override_label": "My device has more RAM…",
     "ram_override_reset": "Use browser-detected RAM",
