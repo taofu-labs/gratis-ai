@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { log } from 'mentie'
 import { create_provider } from '../providers/factory'
 import GratisProvider, { is_cloud_model } from '../providers/gratis_provider'
+import { clear_session, pro_available } from '../utils/gratis_auth'
 import { storage_key } from '../utils/branding'
 import { has_visible_output } from '../utils/llama_server_protocol'
 import { get_model_by_id, implied_bandwidth_gbs } from '../utils/model_catalog'
@@ -153,12 +154,15 @@ const use_llm_store = create( ( set, get ) => ( {
 
         const current_type = state._provider_type
 
-        // Gracefully handle stale cloud prefixes from previous versions
+        // Gracefully handle stale cloud prefixes from previous versions, and
+        // Pro models saved while Pro was on (it is off in this build)
         if( target_id.startsWith( `runpod:` )
             || target_id.startsWith( `openrouter:` )
-            || target_id.startsWith( `venice:` ) ) {
+            || target_id.startsWith( `venice:` )
+            || is_cloud_model( target_id ) && !pro_available() ) {
             log.warn( `[use_llm] Stale unsupported model prefix — clearing active model` )
             localStorage.removeItem( storage_key( `active_model_id` ) )
+            clear_session()
             throw new Error( `This model connection is no longer supported. Choose a local model to continue.` )
         }
 
@@ -212,10 +216,6 @@ const use_llm_store = create( ( set, get ) => ( {
         // first await, by which time the const below is initialised
         const promise = ( async () => {
 
-            const provider = await get().ensure_provider( model_id )
-
-            log.info( `[use_llm] Loading model: ${ model_id }` )
-
             // Mirror provider stages into the store so every page can show them
             const track_progress = progress => {
                 const load_stage = stage_from_status( progress?.status )
@@ -223,7 +223,12 @@ const use_llm_store = create( ( set, get ) => ( {
                 on_progress?.( progress )
             }
 
+            // Provider creation can reject too (a retired model id): inside the try,
+            // so the finally below still clears the loading state
+            let provider
             try {
+                provider = await get().ensure_provider( model_id )
+                log.info( `[use_llm] Loading model: ${ model_id }` )
                 await provider.load_model( model_id, track_progress )
 
                 // Stopped mid-load (an unload emptied the slot): the provider may still have

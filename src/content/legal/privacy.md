@@ -26,7 +26,7 @@ Gratis only goes online to fetch things, never to send your content:
 
 | Connection | Why | What is sent |
 | --- | --- | --- |
-| Hugging Face (huggingface.co) | Downloading the AI models you choose and listing available models | A normal web request (your IP address, the file requested) |
+| Hugging Face (huggingface.co) | Downloading the AI models you choose and listing available models | A normal web request (your IP address, the file requested), plus your Hugging Face token if you add one in Settings |
 | GitHub (github.com) | Desktop app only: checking for and downloading updates | A normal web request |
 | gratis-ai.com (Cloudflare) | Web version only: loading the app itself and checking for app updates | A normal web request |
 
@@ -38,7 +38,7 @@ Gratis is not directed at children under 13 and collects no personal data from a
 
 ## Your rights
 
-Gratis holds no personal data about you, so there is nothing for us to access, correct or delete. If you have a question or complaint, email [support@taofu.xyz](mailto:support@taofu.xyz). You may also contact the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
+Gratis holds no personal data about you, so there is nothing for us to access, correct or delete. If you created a Gratis account on gratis-ai.com before December 2026, email us to access or delete it. If you have a question or complaint, email [support@taofu.xyz](mailto:support@taofu.xyz). You may also contact the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
 
 ## Changes
 

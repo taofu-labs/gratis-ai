@@ -42,7 +42,15 @@ vi.mock( `../../src/providers/gratis_provider`, () => ( {
     },
 } ) )
 
-globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+// Pro on unless a test switches it off
+const pro = vi.hoisted( () => ( { available: true, cleared: 0 } ) )
+vi.mock( `../../src/utils/gratis_auth`, () => ( {
+    pro_available: () => pro.available,
+    clear_session: () => pro.cleared++,
+} ) )
+
+const removed = []
+globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: key => removed.push( key ) }
 
 const { default: use_llm_store } = await import( `../../src/stores/llm_store.js` )
 
@@ -70,6 +78,24 @@ describe( `Provider switching (local ↔ Gratis Pro)`, () => {
         // Nothing else stays loaded behind the store's back
         const live = fake.created.filter( p => p.model )
         expect( live ).toEqual( [ provider ] )
+
+    } )
+
+    test( `a Pro model saved while Pro was on is cleared, never loaded, once Pro is off`, async () => {
+
+        pro.available = false
+        const created = fake.created.length
+
+        await expect( use_llm_store.getState().ensure_provider( `cloud:text-fast` ) ).rejects.toThrow( /no longer supported/ )
+        expect( fake.created.slice( created ).some( p => p.type === `cloud` ) ).toBe( false )
+        expect( removed.some( key => key.endsWith( `active_model_id` ) ) ).toBe( true )
+        expect( pro.cleared ).toBe( 1 )
+
+        // Loading it rejects and leaves no spinner behind
+        await expect( use_llm_store.getState().load_model( `cloud:text-smart` ) ).rejects.toThrow( /no longer supported/ )
+        expect( use_llm_store.getState() ).toMatchObject( { is_loading: false, _load_promise: null } )
+
+        pro.available = true
 
     } )
 

@@ -195,6 +195,12 @@ const refresh_session = () => with_refresh_lock( async () => {
  */
 export const get_access_token = async () => {
 
+    // Pro switched off: a token left over from before must never send anything
+    if( !pro_available() ) {
+        clear_session()
+        throw new SignInRequiredError( `Gratis Pro is not available. Choose an on-device model to continue.` )
+    }
+
     const session = read_session()
     if( !session ) throw new SignInRequiredError()
     if( session.expires_at - EXPIRY_MARGIN_MS > Date.now() ) return session.access_token

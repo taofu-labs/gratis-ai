@@ -2941,13 +2941,17 @@ export const select_for_preferences = ( models, device, preferences = {} ) => {
     const best_for = priority => best_within( candidates, device, priority, device.automatic_bytes )
         || best_within( candidates, device, priority, device.budget_bytes )
 
-    // A roomy device lands even Faster on its smartest model; Faster then
-    // takes the best small one (~1B, e.g. Qwen 3.5 0.8B for photos) so small models stay a choice
-    const faster_than_best = pick => pick && pick.id === best_for( `better` )?.id
-        ? best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.automatic_bytes ) ) || pick
-        : pick
+    // Roomy devices land even Faster on a mid-size or the smartest model; Faster
+    // then takes the best small one (~1B, e.g. Qwen 3.5 0.8B for photos) when it
+    // replies at least as fast, so small models stay a choice everywhere
+    const small_for = pick => {
+        if( !pick || runtime_memory( pick ) <= SMALL_MODEL_BYTES ) return pick
+        const small = best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.automatic_bytes ) )
+            || best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.budget_bytes ) )
+        return small && estimate_reply_speed( small, device ) >= estimate_reply_speed( pick, device ) ? small : pick
+    }
 
-    const pick = prefs.priority === `faster` ? faster_than_best( best_for( `faster` ) ) : best_for( prefs.priority )
+    const pick = prefs.priority === `faster` ? small_for( best_for( `faster` ) ) : best_for( prefs.priority )
 
     // Nothing fits that combination: offer the nearest pick without each requirement
     if( !pick ) {

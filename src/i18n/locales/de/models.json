@@ -48,7 +48,7 @@
     "download_range_40_plus_minutes": "mehr als 40 Minuten",
     "does_not_fit": "passt nicht",
     "model_does_not_fit": "Dieses Modell passt nicht in den für diesen Browser verfügbaren Speicher.",
-    "no_local_model_fits": "Kein Modell passt sicher in den verfügbaren Browserspeicher. Schließe andere Apps und versuche es erneut.",
+    "no_local_model_fits": "Kein Modell passt sicher in den verfügbaren Speicher. Schließe andere Apps und versuche es erneut.",
 
     "tpn_winner_models_section": "TPN-Gewinnermodelle",
     "tpn_winner_label": "Gewinner {{competition}}",

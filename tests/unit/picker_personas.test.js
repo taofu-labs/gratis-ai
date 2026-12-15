@@ -217,6 +217,19 @@ describe( `picker personas`, () => {
         expect( modes.find( ( { priority } ) => priority === `faster` ).model.id ).toBe( `qwen35-0.8b-tpn-q5km` )
     } )
 
+    test( `a mid-size Faster pick still steps down to a small model that is never slower`, () => {
+        // An 8 GB budget at 16 GB/s: Faster alone would stop at a ~4.6 GB mid-size model
+        const device = { ...profile_for( `macbook_desktop` ), automatic_bytes: 8_000_000_000, budget_bytes: 8_000_000_000, bandwidth_gbs: 16 }
+
+        for( const vision of [ false, true ] ) {
+            const modes = select_mode_models( MODEL_CATALOG, device, { vision } )
+            const faster = modes.find( ( { priority } ) => priority === `faster` )?.model
+            expect( faster, `vision ${ vision }` ).toBeTruthy()
+            expect( runtime_memory( faster ) ).toBeLessThanOrEqual( 2_000_000_000 )
+            for( const { model } of modes ) expect( estimate_reply_speed( faster, device ) ).toBeGreaterThanOrEqual( estimate_reply_speed( model, device ) )
+        }
+    } )
+
     test( `balanced takes a smarter model over a faster one while replies stay usable`, () => {
         const models = [ variant( `quick`, 50, 8 ), variant( `smart`, 70, 2 ) ]
         const device = { ...profile_for( `windows_laptop` ), speed_ratio: 1 }
