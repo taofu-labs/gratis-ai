@@ -7,6 +7,9 @@ Open items only. Resolved history lives in TIMELINE.md.
 - iOS 0.56.0 (5600) WAITING_FOR_REVIEW; Play production 0.56.0 (5600) sent for review. On iOS approval press Release (MANUAL).
 - macOS: 0.55.0 (5502) is approved but unreleased and blocks a new version. Human: in ASC, developer-reject 0.55.0 (it still says "nothing is sent to the cloud"), then run `node scripts/store_apple.mjs x --no-screenshots --platform=MAC_OS --submit` (build 5600 VALID). Alternative: Release 0.55.0, then the same command.
 - Gratis Pro is off on the web too; re-enabling needs the Pro sections back in privacy.md/support.md.
+- Web-only fixes after 0.56.0 (PRs #26/#27: Faster fallback tweak, en/de copy, stale Pro cleanup) reach the apps with the next version bump.
+- Play production replaces at 100% (no staged rollout); add `--rollout` to `play_internal.js` if staged releases are wanted.
+- Pre-Dec-2026 Gratis Pro accounts and their refresh tokens still exist server-side (privacy policy now offers deletion on request).
 
 ## Stores (2026-11-03)
 
