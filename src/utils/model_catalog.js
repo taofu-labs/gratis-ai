@@ -2854,6 +2854,9 @@ const PRIORITY_WEIGHTS = {
     better: { quality: 1, speed: 0.05, min_speed: 1 },
 }
 
+// Runtime memory of a "small" model: the ~1B class every device runs fast
+const SMALL_MODEL_BYTES = 2_000_000_000
+
 // Below this, a model is too slow to be anyone's automatic starting point
 const MIN_AUTOMATIC_SPEED = 0.7
 
@@ -2935,8 +2938,16 @@ export const select_for_preferences = ( models, device, preferences = {} ) => {
     const prefs = { ...DEFAULT_PREFERENCES, ...preferences }
     const candidates = models.filter( m => meets_requirements( m, prefs ) )
 
-    const comfortable = best_within( candidates, device, prefs.priority, device.automatic_bytes )
-    const pick = comfortable || best_within( candidates, device, prefs.priority, device.budget_bytes )
+    const best_for = priority => best_within( candidates, device, priority, device.automatic_bytes )
+        || best_within( candidates, device, priority, device.budget_bytes )
+
+    // A roomy device lands even Faster on its smartest model; Faster then
+    // takes the best small one (~1B, e.g. Qwen 3.5 0.8B for photos) so small models stay a choice
+    const faster_than_best = pick => pick && pick.id === best_for( `better` )?.id
+        ? best_within( candidates, device, `faster`, Math.min( SMALL_MODEL_BYTES, device.automatic_bytes ) ) || pick
+        : pick
+
+    const pick = prefs.priority === `faster` ? faster_than_best( best_for( `faster` ) ) : best_for( prefs.priority )
 
     // Nothing fits that combination: offer the nearest pick without each requirement
     if( !pick ) {

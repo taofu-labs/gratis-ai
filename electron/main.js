@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, utilityProcess, session, nativeTheme, shell } = require( `electron` )
+const { app, BrowserWindow, Menu, ipcMain, utilityProcess, nativeTheme, shell } = require( `electron` )
 const path = require( `path` )
 const fs = require( `fs` )
 const os = require( `os` )
@@ -991,46 +991,6 @@ const setup_auto_updater = () => {
 
 }
 
-/**
- * Bypass CORS for RunPod API calls (Nerd Mode cloud inference).
- *
- * RunPod's REST and inference APIs don't return CORS headers, so the
- * renderer's fetch() would fail on preflight. We intercept responses
- * in the main process and inject the required headers. For OPTIONS
- * preflights that RunPod rejects (404/405), we override the status
- * to 204 so the browser proceeds with the actual request.
- */
-const setup_runpod_cors = () => {
-
-    const filter = { urls: [
-        `https://rest.runpod.io/*`,
-        `https://api.runpod.ai/*`,
-        `https://api.runpod.io/*`,
-    ] }
-
-    session.defaultSession.webRequest.onHeadersReceived( filter, ( details, callback ) => {
-
-        // Strip any existing CORS headers (case-insensitive) to avoid duplicates
-        const headers = {}
-        for( const [ key, value ] of Object.entries( details.responseHeaders ) ) {
-            if( !key.toLowerCase().startsWith( `access-control-` ) ) headers[ key ] = value
-        }
-
-        headers[ `Access-Control-Allow-Origin` ] = [ `*` ]
-        headers[ `Access-Control-Allow-Methods` ] = [ `GET, POST, PUT, DELETE, OPTIONS` ]
-        headers[ `Access-Control-Allow-Headers` ] = [ `Content-Type, Authorization` ]
-
-        // Force OPTIONS preflights to succeed even when RunPod returns 404/405
-        if( details.method === `OPTIONS` ) {
-            callback( { responseHeaders: headers, statusLine: `HTTP/1.1 204 No Content` } )
-        } else {
-            callback( { responseHeaders: headers } )
-        }
-
-    } )
-
-}
-
 // Single instance: a second launch would start a second inference worker on the same models dir.
 // Mac App Store: LaunchServices already keeps one instance, and the lock's socket is not worth
 // a sandbox surprise (a failed lock would quit the app on every launch)
@@ -1047,7 +1007,6 @@ if( has_instance_lock ) app.whenReady().then( () => {
 
     ensure_models_dir()
     register_ipc_handlers()
-    setup_runpod_cors()
     set_mac_menu()
     create_window()
     setup_auto_updater()

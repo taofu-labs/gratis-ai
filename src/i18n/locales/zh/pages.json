@@ -1,6 +1,6 @@
 {
     "tagline": "完全在你的设备上运行的 AI 助手。私密、快速，支持离线使用。",
-    "value_prop_privacy": "对话保存在你的设备上 — 不会发送到云端",
+    "value_prop_privacy": "对话保存在你的设备上 — 不会发送到任何服务器",
     "value_prop_offline": "初次设置后无需联网即可使用",
     "get_started": "开始使用",
     "next_step_hint": "接下来，我们会推荐一个适合此设备的模型。你可以随时更换。",
@@ -80,7 +80,6 @@
     "voice_download_failed": "下载失败。请检查网络连接后重试。",
     "voice_downloading": "下载中...",
 
-    "cloud": "云端",
     "local": "本地",
 
     "device_runtime": "运行时",

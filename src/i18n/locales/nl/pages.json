@@ -1,6 +1,6 @@
 {
     "tagline": "Je eigen AI-assistent die volledig op dit apparaat draait. Privé, snel en werkt offline.",
-    "value_prop_privacy": "Je gesprekken blijven op je apparaat — er wordt niets naar de cloud gestuurd",
+    "value_prop_privacy": "Je gesprekken blijven op je apparaat — er wordt niets naar een server gestuurd",
     "value_prop_offline": "Werkt zonder internet na de eerste installatie",
     "get_started": "Aan de slag",
     "next_step_hint": "Daarna stellen we een model voor dat bij dit apparaat past. Je kunt het altijd wijzigen.",
@@ -80,7 +80,6 @@
     "voice_download_failed": "Download mislukt. Controleer je verbinding en probeer het opnieuw.",
     "voice_downloading": "Downloaden…",
 
-    "cloud": "Cloud",
     "local": "Lokaal",
 
     "device_runtime": "Runtime",

@@ -1,6 +1,6 @@
 {
     "tagline": "Votre propre assistant IA qui fonctionne entièrement sur cet appareil. Privé, rapide et hors ligne.",
-    "value_prop_privacy": "Vos conversations restent sur votre appareil — rien n'est envoyé dans le cloud",
+    "value_prop_privacy": "Vos conversations restent sur votre appareil — rien n'est envoyé à un serveur",
     "value_prop_offline": "Fonctionne sans internet après la configuration initiale",
     "get_started": "Commencer",
     "next_step_hint": "Ensuite, nous vous proposons un modèle adapté à cet appareil. Vous pourrez le changer à tout moment.",
@@ -80,7 +80,6 @@
     "voice_download_failed": "Échec du téléchargement. Vérifiez votre connexion et réessayez.",
     "voice_downloading": "Téléchargement...",
 
-    "cloud": "Cloud",
     "local": "Local",
 
     "device_runtime": "Runtime",

@@ -5,7 +5,7 @@
     "add_model": "Dodaj model",
     "manage_models": "Zarządzaj modelami",
     "purge_models": "Usuń wszystkie modele",
-    "purge_confirm": "Usunąć wszystkie lokalne modele i wszystkie konfiguracje modeli chmurowych? Tej operacji nie można cofnąć.",
+    "purge_confirm": "Usunąć wszystkie pobrane modele? Tej operacji nie można cofnąć.",
     "purge_success": "Wszystkie modele usunięte",
     "purge_error": "Usuwanie nie powiodło się: {{error}}",
 
@@ -23,18 +23,6 @@
     "low_memory_warning": "Tylko {{free}} wolnej pamięci — ten model potrzebuje około {{needed}}. Spróbuj zamknąć inne aplikacje lub wybrać mniejszy model, aby uniknąć spowolnień i ewentualnych awarii.",
 
     "local_models_subtitle": "Działa na Twoim urządzeniu",
-    "cloud_models_section": "Modele w chmurze",
-    "cloud_models_subtitle": "Modele w chmurze są wydajniejsze, ale nie działają na Twoim urządzeniu. Wymagają klucza API od dostawcy chmury.",
-    "openrouter_setup_card": "OpenRouter",
-    "openrouter_setup_subtitle": "Setki darmowych i płatnych modeli",
-    "venice_setup_card": "Venice",
-    "venice_setup_subtitle": "Modele, które odpowiadają swobodniej",
-    "add_openrouter_model": "Dodaj model OpenRouter",
-    "add_venice_model": "Dodaj model Venice",
-
-    "nerd_option": "Cloud GPU",
-    "nerd_option_subtitle": "OpenRouter — darmowe i płatne modele",
-    "nerd_continue": "Kontynuuj",
 
     "downloading_your_model": "Pobieranie modelu",
     "one_time_download": "{{name}} — to jednorazowe pobieranie. Potem wszystko działa offline.",
@@ -60,7 +48,7 @@
     "download_range_40_plus_minutes": "ponad 40 minut",
     "does_not_fit": "nie mieści się",
     "model_does_not_fit": "Ten model nie mieści się w pamięci dostępnej dla przeglądarki.",
-    "no_local_model_fits": "Żaden model lokalny nie mieści się bezpiecznie w dostępnej pamięci. Zamknij inne aplikacje lub użyj modelu w chmurze.",
+    "no_local_model_fits": "Żaden model nie mieści się bezpiecznie w dostępnej pamięci. Zamknij inne aplikacje i spróbuj ponownie.",
 
     "tpn_winner_models_section": "Zwycięskie modele TPN",
     "tpn_winner_label": "Zwycięzca {{competition}}",
@@ -108,7 +96,7 @@
     "speed_slow": "Wolne odpowiedzi — daj mu chwilę",
     "fact_photos_yes": "Rozumie zdjęcia i zrzuty ekranu",
     "fact_photos_no": "Czyta tylko tekst",
-    "fact_private": "Działa w całości na tym urządzeniu, bez AI w chmurze. Twoje czaty i zdjęcia zostają tutaj; z Hugging Face pobierany jest tylko model.",
+    "fact_private": "Działa w całości na tym urządzeniu. Twoje czaty i zdjęcia zostają tutaj; z Hugging Face pobierany jest tylko model.",
     "fact_speed": "Szybkość odpowiedzi zależy od sprzętu tego urządzenia i rozmiaru modelu.",
     "download_cta": "Pobierz · {{size}}",
     "smarter_step_up": "Chcesz mądrzejszych odpowiedzi? {{name}} też się zmieści, ale odpowiada wolniej ({{speed}}) · {{size}}",

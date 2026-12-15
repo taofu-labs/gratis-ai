@@ -5,7 +5,7 @@
     "add_model": "Adicionar Modelo",
     "manage_models": "Gerenciar Modelos",
     "purge_models": "Purgar Todos os Modelos",
-    "purge_confirm": "Excluir todos os modelos locais e todas as configurações de modelos na nuvem? Esta ação não pode ser desfeita.",
+    "purge_confirm": "Excluir todos os modelos baixados? Esta ação não pode ser desfeita.",
     "purge_success": "Todos os modelos purgados",
     "purge_error": "Falha ao purgar: {{error}}",
 
@@ -23,18 +23,6 @@
     "low_memory_warning": "Apenas {{free}} de memória livre — este modelo precisa de cerca de {{needed}}. Tente fechar outros apps ou escolher um modelo menor para evitar lentidão e possíveis travamentos.",
 
     "local_models_subtitle": "Roda no seu dispositivo",
-    "cloud_models_section": "Modelos na Nuvem",
-    "cloud_models_subtitle": "Modelos na nuvem são mais potentes, mas não rodam no seu dispositivo. Eles exigem uma chave de API de um provedor de nuvem.",
-    "openrouter_setup_card": "OpenRouter",
-    "openrouter_setup_subtitle": "Centenas de modelos gratuitos e pagos",
-    "venice_setup_card": "Venice",
-    "venice_setup_subtitle": "Modelos que respondem com mais liberdade",
-    "add_openrouter_model": "Adicionar modelo OpenRouter",
-    "add_venice_model": "Adicionar modelo Venice",
-
-    "nerd_option": "GPU na Nuvem",
-    "nerd_option_subtitle": "OpenRouter — modelos gratuitos e pagos",
-    "nerd_continue": "Continuar",
 
     "downloading_your_model": "Baixando seu modelo",
     "one_time_download": "{{name}} — este é um download único. Depois disso, tudo funciona offline.",
@@ -60,7 +48,7 @@
     "download_range_40_plus_minutes": "mais de 40 minutos",
     "does_not_fit": "não cabe",
     "model_does_not_fit": "Este modelo não cabe na memória disponível para este navegador.",
-    "no_local_model_fits": "Nenhum modelo local cabe com segurança na memória disponível. Feche outros aplicativos ou use um modelo na nuvem.",
+    "no_local_model_fits": "Nenhum modelo cabe com segurança na memória disponível. Feche outros aplicativos e tente novamente.",
 
     "tpn_winner_models_section": "Modelos vencedores do TPN",
     "tpn_winner_label": "Vencedor {{competition}}",
@@ -108,7 +96,7 @@
     "speed_slow": "Respostas lentas — tenha paciência",
     "fact_photos_yes": "Entende fotos e capturas de tela",
     "fact_photos_no": "Lê apenas texto",
-    "fact_private": "Funciona inteiramente neste dispositivo, sem IA na nuvem. Suas conversas e fotos ficam aqui; só o download do modelo vem do Hugging Face.",
+    "fact_private": "Funciona inteiramente neste dispositivo. Suas conversas e fotos ficam aqui; só o download do modelo vem do Hugging Face.",
     "fact_speed": "A velocidade das respostas depende do hardware deste dispositivo e do tamanho do modelo.",
     "download_cta": "Baixar · {{size}}",
     "smarter_step_up": "Quer respostas mais inteligentes? {{name}} também cabe, mas responde mais devagar ({{speed}}) · {{size}}",

@@ -10,8 +10,6 @@
 
     "what_can_i_help_with": "Come posso aiutarti?",
     "privacy_local": "L'IA funziona interamente su questo dispositivo. Ciò che scrivi e alleghi non lo lascia mai. La velocità delle risposte dipende dal tuo dispositivo e dalle dimensioni del modello.",
-    "privacy_openrouter": "Stai usando un modello cloud di OpenRouter. OpenRouter può vedere cosa fai.",
-    "privacy_venice": "Stai usando un modello cloud di Venice. Nessuno può vedere cosa fai.",
     "loading_your_model": "Caricamento del modello…",
     "loading_your_model_hint": "Caricamento del modello nella memoria di questo dispositivo. Non viene inviato nulla.",
 
@@ -28,7 +26,6 @@
     "transcribing": "Trascrizione in corso",
     "loading_voice_model": "Caricamento modello vocale",
 
-    "offline_cloud_message": "Sei offline — i modelli cloud richiedono una connessione internet",
     "offline_switch_model": "Cambia modello",
 
     "unsupported_file_type": "Questo tipo di file non è supportato",

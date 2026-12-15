@@ -10,8 +10,6 @@
 
     "what_can_i_help_with": "Waar kan ik je mee helpen?",
     "privacy_local": "De AI draait volledig op dit apparaat. Wat je typt en toevoegt, verlaat het nooit. Hoe snel antwoorden komen, hangt af van je apparaat en de grootte van het model.",
-    "privacy_openrouter": "Je gebruikt een OpenRouter-cloudmodel. OpenRouter kan zien wat je doet.",
-    "privacy_venice": "Je gebruikt een Venice-cloudmodel. Niemand kan zien wat je doet.",
     "loading_your_model": "Je model wordt geladen…",
     "loading_your_model_hint": "Het model wordt in het geheugen van dit apparaat geladen. Er wordt niets verstuurd.",
 
@@ -28,7 +26,6 @@
     "transcribing": "Transcriberen",
     "loading_voice_model": "Spraakmodel laden",
 
-    "offline_cloud_message": "Je bent offline — cloudmodellen vereisen een internetverbinding",
     "offline_switch_model": "Model wisselen",
 
     "unsupported_file_type": "Dit bestandstype wordt niet ondersteund",

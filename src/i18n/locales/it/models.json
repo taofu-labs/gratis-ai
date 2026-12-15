@@ -5,7 +5,7 @@
     "add_model": "Aggiungi modello",
     "manage_models": "Gestisci modelli",
     "purge_models": "Elimina tutti i modelli",
-    "purge_confirm": "Eliminare tutti i modelli locali e tutte le configurazioni dei modelli cloud? Questa azione non può essere annullata.",
+    "purge_confirm": "Eliminare tutti i modelli scaricati? Questa azione non può essere annullata.",
     "purge_success": "Tutti i modelli eliminati",
     "purge_error": "Eliminazione fallita: {{error}}",
 
@@ -23,18 +23,6 @@
     "low_memory_warning": "Solo {{free}} di memoria libera — questo modello richiede circa {{needed}}. Prova a chiudere altre app o a scegliere un modello più piccolo per evitare rallentamenti e possibili crash.",
 
     "local_models_subtitle": "Funzionano sul tuo dispositivo",
-    "cloud_models_section": "Modelli cloud",
-    "cloud_models_subtitle": "I modelli cloud sono più potenti, ma non funzionano sul tuo dispositivo. Richiedono una chiave API di un fornitore cloud.",
-    "openrouter_setup_card": "OpenRouter",
-    "openrouter_setup_subtitle": "Centinaia di modelli gratuiti e a pagamento",
-    "venice_setup_card": "Venice",
-    "venice_setup_subtitle": "Modelli che rispondono più liberamente",
-    "add_openrouter_model": "Aggiungi modello OpenRouter",
-    "add_venice_model": "Aggiungi modello Venice",
-
-    "nerd_option": "GPU cloud",
-    "nerd_option_subtitle": "OpenRouter — modelli gratuiti e a pagamento",
-    "nerd_continue": "Continua",
 
     "downloading_your_model": "Download del modello in corso",
     "one_time_download": "{{name}} — questo è un download una tantum. Dopodiché, tutto funziona offline.",
@@ -60,7 +48,7 @@
     "download_range_40_plus_minutes": "oltre 40 minuti",
     "does_not_fit": "non entra in memoria",
     "model_does_not_fit": "Questo modello non entra nella memoria disponibile per il browser.",
-    "no_local_model_fits": "Nessun modello locale entra in modo sicuro nella memoria disponibile. Chiudi altre app o usa un modello cloud.",
+    "no_local_model_fits": "Nessun modello entra in modo sicuro nella memoria disponibile. Chiudi altre app e riprova.",
 
     "tpn_winner_models_section": "Modelli vincitori TPN",
     "tpn_winner_label": "Vincitore {{competition}}",
@@ -108,7 +96,7 @@
     "speed_slow": "Risposte lente — abbi pazienza",
     "fact_photos_yes": "Comprende foto e screenshot",
     "fact_photos_no": "Legge solo testo",
-    "fact_private": "Funziona interamente su questo dispositivo, senza IA nel cloud. Le tue chat e foto restano qui; solo il download del modello arriva da Hugging Face.",
+    "fact_private": "Funziona interamente su questo dispositivo. Le tue chat e foto restano qui; solo il download del modello arriva da Hugging Face.",
     "fact_speed": "La velocità delle risposte dipende dall'hardware di questo dispositivo e dalle dimensioni del modello.",
     "download_cta": "Scarica · {{size}}",
     "smarter_step_up": "Vuoi risposte più intelligenti? Anche {{name}} ci sta, ma risponde più lentamente ({{speed}}) · {{size}}",
